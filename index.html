@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="libs/cytoscape.min.js"></script>
+    <script src="libs/d3.min.js"></script>
+    <title>BioPrep - Preparación para Examen de Biología</title>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo">
+                    BioPrep
+                    <span class="logo-subtitle">Examen de Biología</span>
+                </div>
+                <div class="header-actions">
+                    <div class="search-container">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" class="search-input" placeholder="Buscar tema o término..." id="searchInput">
+                    </div>
+                    <button class="btn btn-exam" id="examBtn">
+                        📝 Examen
+                    </button>
+                    <button class="btn btn-progress" id="progressBtn">
+                        📊 Progreso
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div id="homePage">
+            <h1 class="section-title">Preparación para Examen de Biología</h1>
+            <p class="section-subtitle">Tu profesor interactivo para dominar los ejes temáticos del examen: El flujo de la información genética y Los procesos evolutivos.</p>
+            
+            <div class="home-grid">
+                <div class="home-card" id="eje1Card">
+                    <div class="icon-display">🧬</div>
+                    <h3>Eje N°1: El flujo de la información genética</h3>
+                    <p>4 temas para estudiar</p>
+                </div>
+                <div class="home-card green" id="eje2Card">
+                    <div class="icon-display">🦕</div>
+                    <h3>Eje N°2: Los procesos evolutivos</h3>
+                    <p>4 temas para estudiar</p>
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Modo de Estudio</h3>
+                    <ul class="feature-list">
+                        <li>Resúmenes por tema</li>
+                        <li>Mapas conceptuales</li>
+                        <li>Glosario interactivo</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Recursos Interactivos</h3>
+                    <ul class="feature-list">
+                        <li>Flashcards</li>
+                        <li>Cuestionarios</li>
+                        <li>Verdadero/Falso</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>Práctica y Progreso</h3>
+                    <ul class="feature-list">
+                        <li>Simulador de examen</li>
+                        <li>Seguimiento de progreso</li>
+                        <li>Repaso rápido</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="progress-tracker">
+                <h4>Tu Progreso</h4>
+                <div class="progress-info">
+                    <div class="progress-label">
+                        <span>Temas Estudiados</span>
+                        <span id="progressText">0/8 (0%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div id="mistakenFlashcards" style="display: none;">
+                    <h5>Flashcards con más errores:</h5>
+                    <div id="mistakenList"></div>
+                </div>
+                
+                <div id="quizResultsHistory" style="display: none;">
+                    <h5>Resultados de Cuestionarios:</h5>
+                    <div id="quizResultsList"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="ejePage" style="display: none;">
+            <div class="eje-header">
+                <div>
+                    <h2 class="eje-title" id="ejeTitle">Eje N°1: El flujo de la información genética</h2>
+                    <p class="eje-subtitle" id="ejeSubtitle">4 temas disponibles</p>
+                </div>
+                <div class="icon-display" id="ejeIcon">🧬</div>
+            </div>
+            
+            <div class="topics-grid" id="topicsGrid">
+                <!-- Topics will be inserted here by JavaScript -->
+            </div>
+        </div>
+        
+        <div id="topicPage" style="display: none;">
+            <button class="back-btn" id="backToEje">
+                ← Volver a Eje N°1: El flujo de la información genética
+            </button>
+            <div class="topic-header">
+                <h2 class="topic-title" id="topicTitle">ADN</h2>
+                <div class="icon-display" id="topicIcon">🧬</div>
+            </div>
+            
+            <div class="summary-card">
+                <h3>Resumen del Tema</h3>
+                <p id="topicSummary">El ácido desoxirribonucleico (ADN) es la molécula que contiene la información genética en todos los seres vivos. Está compuesto por dos cadenas que forman una doble hélice, con nucleótidos que contienen una base nitrogenada (adenina, timina, citosina o guanina), un azúcar (desoxirribosa) y un grupo fosfato.</p>
+            </div>
+            
+            <div class="concept-map">
+                <h4>Mapa Conceptual</h4>
+                <div class="concept-nodes" id="conceptMap">
+                    <!-- Concept map nodes will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="glossary">
+                <h4>Glosario Interactivo</h4>
+                <div id="glossaryList">
+                    <!-- Glossary items will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="flashcards">
+                <h4>Flashcards (<span id="flashcardCounter">1/3</span>)</h4>
+                <div class="flashcard-display">
+                    <div class="flashcard-text" id="flashcardText">¿Qué significa ADN?</div>
+                </div>
+                <div id="flashcardButtons">
+                    <div class="flashcard-controls">
+                        <div class="flashcard-nav">
+                            <button class="btn-nav" id="prevFlashcard" disabled>Anterior</button>
+                            <button class="btn-nav" id="nextFlashcard">Siguiente</button>
+                        </div>
+                        <button class="btn-answer" id="showAnswerBtn">Mostrar Respuesta</button>
+                    </div>
+                    <div class="flashcard-feedback" id="flashcardFeedback" style="display: none;">
+                        <button class="btn-correct" id="correctBtn">Correcto</button>
+                        <button class="btn-incorrect" id="incorrectBtn">Incorrecto</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz">
+                <h4>Cuestionario (<span id="quizCounter">1/3</span>)</h4>
+                <div id="quizContent">
+                    <div class="quiz-question">
+                        <div class="quiz-question-text" id="quizQuestion">¿Cuál es la estructura del ADN?</div>
+                        <div class="quiz-options" id="quizOptions">
+                            <!-- Quiz options will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="quiz-controls">
+                        <div class="flashcard-nav">
+                            <button class="btn-nav" id="prevQuiz" disabled>Anterior</button>
+                            <button class="btn-nav" id="nextQuiz">Siguiente</button>
+                        </div>
+                        <button class="btn-submit" id="submitQuiz">Enviar Respuestas</button>
+                    </div>
+                </div>
+                <div id="quizResults" style="display: none;">
+                    <div class="quiz-results">
+                        <h5>Resultados del Cuestionario</h5>
+                        <div class="quiz-score" id="quizScore">0/0</div>
+                        <div class="quiz-percentage" id="quizPercentage">0% de respuestas correctas</div>
+                        <button class="btn-submit" id="retryQuiz">Volver a Intentar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-review">
+                <h4>Modo Repaso Rápido</h4>
+                <div class="quick-tips" id="quickTips">
+                    <!-- Quick tips will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div id="examPage" style="display: none;">
+            <button class="back-btn" id="backToHome">
+                ← Volver al inicio
+            </button>
+            <h2 class="section-title">Simulador de Examen</h2>
+            
+            <div class="exam-simulator" id="examSimulator">
+                <h4>Simulador de Examen</h4>
+                <p class="exam-info">10 preguntas de todos los temas. ¡Prepárate!</p>
+                <p class="exam-info">Tienes 15 minutos para completar el examen.</p>
+                <button class="btn-start-exam" id="startExam">¡Comenzar Examen!</button>
+            </div>
+            
+            <div id="examContent" style="display: none;">
+                <div class="exam-timer" id="examTimer">0:00</div>
+                <div class="quiz-question">
+                    <div class="quiz-question-text" id="examQuestion">¿Cuál es la estructura del ADN?</div>
+                    <div class="quiz-options" id="examOptions">
+                        <!-- Exam options will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                <div class="quiz-controls">
+                    <div class="flashcard-nav">
+                        <button class="btn-nav" id="prevExam" disabled>Anterior</button>
+                        <button class="btn-nav" id="nextExam">Siguiente</button>
+                    </div>
+                    <button class="btn-submit" id="submitExam">Enviar Examen</button>
+                </div>
+            </div>
+            
+            <div id="examResults" style="display: none;">
+                <div class="quiz-results">
+                    <h5>¡Examen Completado!</h5>
+                    <div class="quiz-score" id="examScore">0/0</div>
+                    <div class="quiz-percentage" id="examPercentage">0% de respuestas correctas</div>
+                    <div class="exam-info" id="examTime">Tiempo: 0:00</div>
+                    <button class="btn-start-exam" id="retryExam">Hacer otro examen</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="progressPage" style="display: none;">
+            <button class="back-btn" id="backToHomeProgress">
+                ← Volver al inicio
+            </button>
+            <h2 class="section-title">Tu Progreso</h2>
+            
+            <div class="progress-tracker">
+                <h4>Tu Progreso</h4>
+                <div class="progress-info">
+                    <div class="progress-label">
+                        <span>Temas Estudiados</span>
+                        <span id="progressTextProgress">0/8 (0%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFillProgress" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div id="mistakenFlashcardsProgress">
+                    <h5>Flashcards con más errores:</h5>
+                    <div id="mistakenListProgress"></div>
+                </div>
+                
+                <div id="quizResultsHistoryProgress">
+                    <h5>Resultados de Cuestionarios:</h5>
+                    <div id="quizResultsListProgress"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <p class="footer-text">BioPrep - Tu asistente para el examen de biología | Estudia, practica y domina los conceptos</p>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

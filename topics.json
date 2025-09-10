@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "title": "ADN",
+        "description": "El ácido desoxirribonucleico (ADN) es la molécula que contiene la información genética en todos los seres vivos.",
+        "resources": [
+            { "type": "video", "link": "https://example.com/video-adn" },
+            { "type": "article", "link": "https://example.com/article-adn" }
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Estructura del ADN",
+        "description": "El ADN está compuesto por dos cadenas que forman una doble hélice, con nucleótidos que contienen bases nitrogenadas.",
+        "resources": [
+            { "type": "video", "link": "https://example.com/video-estructura-adn" },
+            { "type": "article", "link": "https://example.com/article-estructura-adn" }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Replicación del ADN",
+        "description": "La replicación del ADN es el proceso mediante el cual se copia el ADN antes de la división celular.",
+        "resources": [
+            { "type": "video", "link": "https://example.com/video-replicacion-adn" },
+            { "type": "article", "link": "https://example.com/article-replicacion-adn" }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Transcripción y Traducción",
+        "description": "La transcripción es el proceso de copiar la información del ADN a ARN, y la traducción es la síntesis de proteínas a partir del ARN.",
+        "resources": [
+            { "type": "video", "link": "https://example.com/video-transcripcion-traduccion" },
+            { "type": "article", "link": "https://example.com/article-transcripcion-traduccion" }
+        ]
+    }
+]
